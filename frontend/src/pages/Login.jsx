@@ -29,6 +29,7 @@ export default function Login({ setUser, theme, toggleTheme }) {
         <img src="/auth-bg.jpg" alt="SecureVault AES Security" />
         <div className="auth-visual-overlay">
           <div className="auth-visual-copy">
+            <span className="auth-visual-badge">SECUREVAULT</span>
             <h2>AES-256-GCM Security</h2>
             <p>Strong, authenticated encryption keeps your files protected.</p>
           </div>

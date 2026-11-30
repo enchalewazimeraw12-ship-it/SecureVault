@@ -15,32 +15,34 @@ export default function History() {
         {logs.length === 0 ? (
           <p style={{ color: '#94a3b8' }}>No activity recorded yet.</p>
         ) : (
-          <table>
-            <thead>
-              <tr>
-                <th>Time</th>
-                <th>Action</th>
-                <th>File</th>
-                <th>Status</th>
-                <th>Details</th>
-              </tr>
-            </thead>
-            <tbody>
-              {logs.map((l) => (
-                <tr key={l.id}>
-                  <td>{new Date(l.timestamp).toLocaleString()}</td>
-                  <td>{l.action}</td>
-                  <td>{l.fileName}</td>
-                  <td>
-                    <span className={`badge ${l.status === 'SUCCESS' ? 'badge-ok' : 'badge-fail'}`}>
-                      {l.status}
-                    </span>
-                  </td>
-                  <td>{l.details}</td>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Action</th>
+                  <th>File</th>
+                  <th>Status</th>
+                  <th>Details</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {logs.map((l) => (
+                  <tr key={l.id}>
+                    <td>{new Date(l.timestamp).toLocaleString()}</td>
+                    <td>{l.action}</td>
+                    <td>{l.fileName}</td>
+                    <td>
+                      <span className={`badge ${l.status === 'SUCCESS' ? 'badge-ok' : 'badge-fail'}`}>
+                        {l.status}
+                      </span>
+                    </td>
+                    <td>{l.details}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>

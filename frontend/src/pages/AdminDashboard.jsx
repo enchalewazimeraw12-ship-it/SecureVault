@@ -95,7 +95,8 @@ export default function AdminDashboard() {
 
       <div className="card">
         <h3>Registered Users</h3>
-        <table>
+        <div className="table-wrap">
+          <table>
           <thead>
             <tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th><th>Actions</th></tr>
           </thead>
@@ -115,34 +116,36 @@ export default function AdminDashboard() {
                     </span>
                   </td>
                   <td>{new Date(user.createdAt).toLocaleDateString()}</td>
-                  <td style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                    <button
-                      type="button"
-                      className="btn btn-outline"
-                      disabled={isSelf || Boolean(pendingAction)}
-                      onClick={() => runAdminAction(
-                        actionId,
-                        () => api.patch(`/admin/users/${user.id}/toggle-status`),
-                        `User ${user.email} ${isBlocked ? 'unblocked' : 'blocked'}.`,
-                      )}
-                    >
-                      {isBlocked ? 'Unblock' : 'Block'}
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-danger"
-                      disabled={isSelf || Boolean(pendingAction)}
-                      onClick={() => {
-                        if (!window.confirm(`Delete ${user.email} and all of their encrypted files?`)) return;
-                        runAdminAction(
+                  <td>
+                    <div className="table-actions">
+                      <button
+                        type="button"
+                        className="btn btn-outline"
+                        disabled={isSelf || Boolean(pendingAction)}
+                        onClick={() => runAdminAction(
                           actionId,
-                          () => api.delete(`/admin/users/${user.id}`),
-                          `User ${user.email} and their encrypted files were deleted.`,
-                        );
-                      }}
-                    >
-                      Delete
-                    </button>
+                          () => api.patch(`/admin/users/${user.id}/toggle-status`),
+                          `User ${user.email} ${isBlocked ? 'unblocked' : 'blocked'}.`,
+                        )}
+                      >
+                        {isBlocked ? 'Unblock' : 'Block'}
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-danger"
+                        disabled={isSelf || Boolean(pendingAction)}
+                        onClick={() => {
+                          if (!window.confirm(`Delete ${user.email} and all of their encrypted files?`)) return;
+                          runAdminAction(
+                            actionId,
+                            () => api.delete(`/admin/users/${user.id}`),
+                            `User ${user.email} and their encrypted files were deleted.`,
+                          );
+                        }}
+                      >
+                        Delete
+                      </button>
+                    </div>
                   </td>
                 </tr>
               );
@@ -152,11 +155,13 @@ export default function AdminDashboard() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
 
       <div className="card">
         <h3>Vault Encrypted Files</h3>
-        <table>
+        <div className="table-wrap">
+          <table>
           <thead>
             <tr><th>File Name</th><th>Owner Email</th><th>Size</th><th>Algorithm</th><th>Actions</th></tr>
           </thead>
@@ -194,11 +199,12 @@ export default function AdminDashboard() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
 
       <div className="card">
         <h3>Recent System Audit Logs</h3>
-        <div style={{ display: 'flex', gap: 8, margin: '14px 0' }}>
+        <div className="action-group" style={{ margin: '14px 0' }}>
           {['ALL', 'SUCCESS', 'FAILED'].map((filter) => (
             <button
               key={filter}
@@ -211,7 +217,8 @@ export default function AdminDashboard() {
             </button>
           ))}
         </div>
-        <table>
+        <div className="table-wrap">
+          <table>
           <thead><tr><th>User</th><th>Action</th><th>File</th><th>Status</th><th>Time</th></tr></thead>
           <tbody>
             {filteredHistory.map((entry) => (
@@ -232,6 +239,7 @@ export default function AdminDashboard() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );
