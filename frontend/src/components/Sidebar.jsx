@@ -1,19 +1,7 @@
-import { NavLink, useNavigate } from 'react-router-dom';
-import {
-  ShieldCheck, LayoutDashboard, Lock, Unlock,
-  FolderLock, History, Sun, Moon, LogOut, ShieldAlert
-} from 'lucide-react';
+import { NavLink } from 'react-router-dom';
+import { Activity, Files, LayoutDashboard, Lock, Settings, ShieldCheck, ShieldAlert, Upload, Users } from 'lucide-react';
 
-export default function Sidebar({ user, setUser, theme, toggleTheme }) {
-  const navigate = useNavigate();
-
-  const logout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    setUser(null);
-    navigate('/login');
-  };
-
+export default function Sidebar({ user }) {
   const isAdmin = user?.role === 'admin';
 
   return (
@@ -35,44 +23,36 @@ export default function Sidebar({ user, setUser, theme, toggleTheme }) {
           ) : (
             <>
               <NavLink to="/dashboard" className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
-                <LayoutDashboard size={18} /> Dashboard
-              </NavLink>
-              <NavLink to="/encrypt" className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
-                <Lock size={18} /> Encrypt File
-              </NavLink>
-              <NavLink to="/decrypt" className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
-                <Unlock size={18} /> Decrypt File
+                <LayoutDashboard size={18} /> Overview
               </NavLink>
               <NavLink to="/my-files" className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
-                <FolderLock size={18} /> My Files
+                <Files size={18} /> Files
               </NavLink>
+              <NavLink to="/encrypt" className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
+                <Upload size={18} /> Upload
+              </NavLink>
+              <span className="side-link side-link-disabled" aria-disabled="true"><Users size={18} /> Shared <span className="nav-soon">Soon</span></span>
               <NavLink to="/history" className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
-                <History size={18} /> History
+                <Activity size={18} /> Activity
+              </NavLink>
+              <span className="side-link side-link-disabled" aria-disabled="true"><Settings size={18} /> Settings <span className="nav-soon">Soon</span></span>
+              <NavLink to="/decrypt" className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
+                <Lock size={18} /> Decrypt
               </NavLink>
             </>
           )}
         </nav>
       </div>
 
-      <div>
-        <div className="side-info-box">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#16a34a', fontWeight: 600, marginBottom: 4 }}>
-            <Lock size={14} /> {isAdmin ? 'Admin Control' : 'AES-256-GCM Vault'}
+      <div className="sidebar-bottom">
+        <div className="vault-status"><span className="status-dot" /> Vault protected</div>
+        <div className="sidebar-user">
+          <span className="avatar">{user?.email?.[0]?.toUpperCase() || 'U'}</span>
+          <div className="sidebar-user-copy">
+            <strong>{user?.email?.split('@')[0]}</strong>
+            <span>{user?.email}</span>
           </div>
-          {isAdmin
-            ? 'Manage registered users, encrypted vault stats, and audit logs.'
-            : 'Files are encrypted with AES-256-GCM and stored safely in your vault.'}
-        </div>
-
-        <div className="side-footer">
-          <button className="side-btn" onClick={toggleTheme}>
-            {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
-            {theme === 'light' ? 'Dark mode' : 'Light mode'}
-          </button>
-          <button className="side-btn" onClick={logout}>
-            <LogOut size={16} /> Sign out
-          </button>
-          <div className="user-email">{user?.email}</div>
+          <ShieldCheck className="user-shield" size={17} />
         </div>
       </div>
     </aside>
