@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   ShieldCheck, LayoutDashboard, Lock, Unlock,
-  FolderLock, History, Sun, Moon, LogOut, ShieldAlert, Menu, X
+  FolderLock, History, Sun, Moon, LogOut, ShieldAlert, Menu, X, Info
 } from 'lucide-react';
 
 export default function Sidebar({ user, setUser, theme, toggleTheme }) {
@@ -76,6 +76,9 @@ export default function Sidebar({ user, setUser, theme, toggleTheme }) {
               </NavLink>
               <NavLink to="/history" onClick={closeSidebar} className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
                 <History size={18} /> History
+              </NavLink>
+              <NavLink to="/security-info" onClick={closeSidebar} className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
+                <Info size={18} /> Security Info
               </NavLink>
             </>
           )}

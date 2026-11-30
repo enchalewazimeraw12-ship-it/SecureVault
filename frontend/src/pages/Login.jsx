@@ -59,7 +59,10 @@ export default function Login({ setUser, theme, toggleTheme }) {
               <input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
             </div>
             <div className="form-group">
-              <label>Password</label>
+              <div className="password-label-row">
+                <label>Password</label>
+                <Link to="/forgot-password">Forgot password?</Link>
+              </div>
               <div className="input-wrap">
                 <input
                   type={showPw ? 'text' : 'password'}

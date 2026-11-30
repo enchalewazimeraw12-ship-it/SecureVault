@@ -83,6 +83,23 @@ export const UserModel = {
     return { id, status };
   },
 
+  async updatePassword(id, hashedPassword) {
+    if (useFirebase) {
+      const userRef = db.collection('users').doc(id);
+      const userDoc = await userRef.get();
+      if (!userDoc.exists) return false;
+      await userRef.update({ password: hashedPassword });
+      return true;
+    }
+
+    const data = readLocal();
+    const user = data.users.find((entry) => entry.id === id);
+    if (!user) return false;
+    user.password = hashedPassword;
+    writeLocal(data);
+    return true;
+  },
+
   async deleteById(id) {
     if (useFirebase) {
       const userRef = db.collection('users').doc(id);
