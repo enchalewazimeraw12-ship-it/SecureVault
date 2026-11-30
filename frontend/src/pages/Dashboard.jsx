@@ -23,7 +23,7 @@ export default function Dashboard() {
     <div>
       <div className="hero-card">
         <div className="hero-tag">AES-256-GCM • FIREBASE VAULT</div>
-        <h1 className="hero-title">Military-grade encryption, right in your vault.</h1>
+        <h1 className="hero-title">Web-Based Secure File Encryption and Decryption System Using AES Algorithm </h1>
         <p className="hero-desc">
           AES-256-GCM with scrypt key derivation. Select your files, encrypt them securely, save them, and decrypt anytime with the exact key.
         </p>

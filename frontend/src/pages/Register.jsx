@@ -6,6 +6,7 @@ import api from '../services/api';
 export default function Register({ setUser, theme, toggleTheme }) {
   const [form, setForm] = useState({ name: '', email: '', password: '', confirmPassword: '' });
   const [showPw, setShowPw] = useState(false);
+  const [showConfirmPw, setShowConfirmPw] = useState(false);
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
@@ -84,12 +85,17 @@ export default function Register({ setUser, theme, toggleTheme }) {
             </div>
             <div className="form-group">
               <label>Confirm password</label>
-              <input
-                type={showPw ? 'text' : 'password'}
-                required
-                value={form.confirmPassword}
-                onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
-              />
+              <div className="input-wrap">
+                <input
+                  type={showConfirmPw ? 'text' : 'password'}
+                  required
+                  value={form.confirmPassword}
+                  onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
+                />
+                <button type="button" className="eye-btn" onClick={() => setShowConfirmPw(!showConfirmPw)}>
+                  {showConfirmPw ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
             </div>
             <button className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', padding: 12 }}>
               Create account

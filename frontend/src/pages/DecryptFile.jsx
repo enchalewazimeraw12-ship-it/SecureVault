@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Unlock } from 'lucide-react';
+import { Unlock, Eye, EyeOff } from 'lucide-react';
 import api, { downloadBlobResponse } from '../services/api';
 
 export default function DecryptFile() {
@@ -12,6 +12,7 @@ export default function DecryptFile() {
   const [secretKey, setSecretKey] = useState('');
   const [msg, setMsg] = useState({ type: '', text: '' });
   const [loading, setLoading] = useState(false);
+  const [showKey, setShowKey] = useState(false);
 
   useEffect(() => {
     api.get('/files/my-files').then((res) => setFiles(res.data.files)).catch(() => {});
@@ -81,19 +82,26 @@ export default function DecryptFile() {
           ) : (
             <div className="form-group">
               <label>Select Encrypted (.enc) File from Computer</label>
-              <input type="file" accept=".enc" onChange={(e) => setUploadedFile(e.target.files[0])} required />
+              <div className="file-input-wrap">
+                <input type="file" accept=".enc" onChange={(e) => setUploadedFile(e.target.files[0])} required />
+              </div>
             </div>
           )}
 
           <div className="form-group">
             <label>Decryption Key</label>
-            <input
-              type="password"
-              placeholder="Enter the exact key used during encryption"
-              value={secretKey}
-              onChange={(e) => setSecretKey(e.target.value)}
-              required
-            />
+            <div className="input-wrap key-input-wrap">
+              <input
+                type={showKey ? 'text' : 'password'}
+                placeholder="Enter the exact key used during encryption"
+                value={secretKey}
+                onChange={(e) => setSecretKey(e.target.value)}
+                required
+              />
+              <button type="button" className="eye-btn" onClick={() => setShowKey(!showKey)}>
+                {showKey ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
           </div>
 
           <button className="btn btn-success" disabled={loading}>
