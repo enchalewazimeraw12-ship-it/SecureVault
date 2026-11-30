@@ -5,14 +5,30 @@ import api, { downloadBlobResponse } from '../services/api';
 export default function EncryptFile() {
   const [file, setFile] = useState(null);
   const [secretKey, setSecretKey] = useState('');
+  const [confirmSecretKey, setConfirmSecretKey] = useState('');
+  const [showSecretKey, setShowSecretKey] = useState(false);
+  const [showConfirmSecretKey, setShowConfirmSecretKey] = useState(false);
   const [loading, setLoading] = useState(false);
   const [showKey, setShowKey] = useState(false);
   const [msg, setMsg] = useState({ type: '', text: '' });
   const [savedFile, setSavedFile] = useState(null);
+  const keyChecks = [
+    secretKey.length >= 8,
+    secretKey.length >= 12,
+    /[a-z]/.test(secretKey),
+    /[A-Z]/.test(secretKey),
+    /\d/.test(secretKey),
+    /[^A-Za-z0-9]/.test(secretKey),
+  ];
+  const keyStrengthScore = keyChecks.filter(Boolean).length;
+  const keyStrength = keyStrengthScore >= 5 ? 'Strong' : keyStrengthScore >= 3 ? 'Medium' : 'Weak';
 
   const handleEncrypt = async (e) => {
     e.preventDefault();
     if (!file) return setMsg({ type: 'error', text: 'Please select a file first.' });
+    if (secretKey !== confirmSecretKey) {
+      return setMsg({ type: 'error', text: 'Encryption keys do not match.' });
+    }
     setLoading(true);
     setMsg({ type: '', text: '' });
     setSavedFile(null);
@@ -26,6 +42,7 @@ export default function EncryptFile() {
       setSavedFile(data.file);
       setMsg({ type: 'success', text: `Successfully encrypted "${file.name}" using AES-256-GCM!` });
       setSecretKey('');
+      setConfirmSecretKey('');
     } catch (err) {
       setMsg({ type: 'error', text: err.response?.data?.message || 'Encryption failed.' });
     } finally {
