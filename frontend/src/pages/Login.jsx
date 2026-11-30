@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { ShieldCheck, Sun, Moon, Eye, EyeOff } from 'lucide-react';
 import api from '../services/api';
 
@@ -8,6 +8,8 @@ export default function Login({ setUser, theme, toggleTheme }) {
   const [showPw, setShowPw] = useState(false);
   const [error, setError] = useState('');
   const navigate = useNavigate();
+  const location = useLocation();
+  const successMessage = location.state?.message;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -50,6 +52,7 @@ export default function Login({ setUser, theme, toggleTheme }) {
         <div className="auth-form-wrap">
           <h1 className="auth-title">Welcome back</h1>
           <p className="auth-sub">Sign in to access your encrypted vault.</p>
+          {successMessage && <div className="alert alert-success">{successMessage}</div>}
           {error && <div className="alert alert-error">{error}</div>}
 
           <form onSubmit={handleSubmit}>
