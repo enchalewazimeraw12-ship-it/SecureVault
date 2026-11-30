@@ -11,8 +11,22 @@ export const register = async (req, res) => {
     if (!name || !email || !password) {
       return res.status(400).json({ message: 'All fields are required.' });
     }
-    if (password.length < 6) {
-      return res.status(400).json({ message: 'Password must be at least 6 characters.' });
+    if (!/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(name.trim())) {
+      return res.status(400).json({ message: 'Name must contain only letters and spaces.' });
+    }
+    if (!/^[A-Za-z0-9._%+-]+@gmail\.com$/i.test(email.trim())) {
+      return res.status(400).json({ message: 'Email must be a valid Gmail address ending in @gmail.com.' });
+    }
+    if (
+      password.length < 8 ||
+      !/[A-Z]/.test(password) ||
+      !/[a-z]/.test(password) ||
+      !/\d/.test(password) ||
+      !/[^A-Za-z0-9]/.test(password)
+    ) {
+      return res.status(400).json({
+        message: 'Password must contain at least 8 characters, one uppercase letter, one lowercase letter, one number, and one special character.',
+      });
     }
 
     const existing = await UserModel.findByEmail(email);
