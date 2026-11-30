@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { Lock, Download } from 'lucide-react';
+import { Lock, Download, Eye, EyeOff } from 'lucide-react';
 import api, { downloadBlobResponse } from '../services/api';
 
 export default function EncryptFile() {
   const [file, setFile] = useState(null);
   const [secretKey, setSecretKey] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showKey, setShowKey] = useState(false);
   const [msg, setMsg] = useState({ type: '', text: '' });
   const [savedFile, setSavedFile] = useState(null);
 
@@ -46,17 +47,24 @@ export default function EncryptFile() {
         <form onSubmit={handleEncrypt}>
           <div className="form-group">
             <label>Select File (PDF, Image, Text, Doc, Zip, etc.)</label>
-            <input type="file" onChange={(e) => setFile(e.target.files[0])} required />
+            <div className="file-input-wrap">
+              <input type="file" onChange={(e) => setFile(e.target.files[0])} required />
+            </div>
           </div>
           <div className="form-group">
             <label>Secret Encryption Key (Remember this key to decrypt later!)</label>
-            <input
-              type="password"
-              placeholder="Enter strong AES key (min 4 chars)"
-              value={secretKey}
-              onChange={(e) => setSecretKey(e.target.value)}
-              required
-            />
+            <div className="input-wrap key-input-wrap">
+              <input
+                type={showKey ? 'text' : 'password'}
+                placeholder="Enter strong AES key (min 4 chars)"
+                value={secretKey}
+                onChange={(e) => setSecretKey(e.target.value)}
+                required
+              />
+              <button type="button" className="eye-btn" onClick={() => setShowKey(!showKey)}>
+                {showKey ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
           </div>
           <button className="btn btn-primary" disabled={loading}>
             {loading ? 'Encrypting...' : 'Encrypt & Save File'}
