@@ -1,11 +1,14 @@
+import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   ShieldCheck, LayoutDashboard, Lock, Unlock,
-  FolderLock, History, Sun, Moon, LogOut, ShieldAlert
+  FolderLock, History, Sun, Moon, LogOut, ShieldAlert, Menu, X
 } from 'lucide-react';
 
 export default function Sidebar({ user, setUser, theme, toggleTheme }) {
   const navigate = useNavigate();
+  const [isOpen, setIsOpen] = useState(false);
+  const closeSidebar = () => setIsOpen(false);
 
   const logout = () => {
     localStorage.removeItem('token');
@@ -17,7 +20,32 @@ export default function Sidebar({ user, setUser, theme, toggleTheme }) {
   const isAdmin = user?.role === 'admin';
 
   return (
-    <aside className="sidebar">
+    <>
+      <header className={`mobile-header ${isOpen ? 'mobile-header-open' : ''}`}>
+        <div className="mobile-brand">
+          <div className="brand-icon"><ShieldCheck size={18} /></div>
+          <span>SecureVault</span>
+        </div>
+        <button
+          type="button"
+          className="mobile-menu-btn"
+          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setIsOpen((open) => !open)}
+        >
+          {isOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </header>
+      {isOpen && (
+        <button
+          type="button"
+          className="sidebar-backdrop"
+          aria-label="Close navigation menu"
+          onClick={closeSidebar}
+        />
+      )}
+      <aside id="primary-navigation" className={`sidebar ${isOpen ? 'sidebar-open' : ''}`}>
       <div>
         <div className="brand-box">
           <div className="brand-icon"><ShieldCheck size={20} /></div>
@@ -29,24 +57,24 @@ export default function Sidebar({ user, setUser, theme, toggleTheme }) {
 
         <nav className="side-nav">
           {isAdmin ? (
-            <NavLink to="/admin" className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
+            <NavLink to="/admin" onClick={closeSidebar} className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
               <ShieldAlert size={18} /> Admin Dashboard
             </NavLink>
           ) : (
             <>
-              <NavLink to="/dashboard" className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
+              <NavLink to="/dashboard" onClick={closeSidebar} className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
                 <LayoutDashboard size={18} /> Dashboard
               </NavLink>
-              <NavLink to="/encrypt" className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
+              <NavLink to="/encrypt" onClick={closeSidebar} className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
                 <Lock size={18} /> Encrypt File
               </NavLink>
-              <NavLink to="/decrypt" className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
+              <NavLink to="/decrypt" onClick={closeSidebar} className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
                 <Unlock size={18} /> Decrypt File
               </NavLink>
-              <NavLink to="/my-files" className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
+              <NavLink to="/my-files" onClick={closeSidebar} className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
                 <FolderLock size={18} /> My Files
               </NavLink>
-              <NavLink to="/history" className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
+              <NavLink to="/history" onClick={closeSidebar} className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
                 <History size={18} /> History
               </NavLink>
             </>
@@ -75,6 +103,7 @@ export default function Sidebar({ user, setUser, theme, toggleTheme }) {
           <div className="user-email">{user?.email}</div>
         </div>
       </div>
-    </aside>
+      </aside>
+    </>
   );
 }

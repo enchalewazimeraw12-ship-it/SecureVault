@@ -56,7 +56,7 @@ export default function DecryptFile() {
     <div>
       <div className="card">
         <h2><Unlock size={20} /> Decrypt File</h2>
-        <div style={{ display: 'flex', gap: 10, marginBottom: 18 }}>
+        <div className="action-group" style={{ gap: 10, marginBottom: 18 }}>
           <button type="button" className={`btn ${mode === 'vault' ? 'btn-primary' : 'btn-outline'}`} onClick={() => setMode('vault')}>
             From Saved Vault
           </button>

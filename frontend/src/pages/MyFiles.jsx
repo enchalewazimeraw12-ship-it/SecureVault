@@ -28,36 +28,40 @@ export default function MyFiles() {
         {files.length === 0 ? (
           <p style={{ color: '#94a3b8' }}>No encrypted files yet.</p>
         ) : (
-          <table>
-            <thead>
-              <tr>
-                <th>Original Name</th>
-                <th>Size</th>
-                <th>Algorithm</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {files.map((f) => (
-                <tr key={f.id}>
-                  <td>{f.originalName}</td>
-                  <td>{(f.encryptedSize / 1024).toFixed(1)} KB</td>
-                  <td>{f.algorithm}</td>
-                  <td style={{ display: 'flex', gap: 8 }}>
-                    <button className="btn btn-success" onClick={() => navigate(`/decrypt?id=${f.id}`)}>
-                      <Unlock size={14} /> Decrypt
-                    </button>
-                    <button className="btn btn-outline" onClick={() => handleDownloadEnc(f)}>
-                      <Download size={14} /> .enc
-                    </button>
-                    <button className="btn btn-danger" onClick={() => handleDelete(f.id)}>
-                      <Trash2 size={14} />
-                    </button>
-                  </td>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Original Name</th>
+                  <th>Size</th>
+                  <th>Algorithm</th>
+                  <th>Actions</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {files.map((f) => (
+                  <tr key={f.id}>
+                    <td>{f.originalName}</td>
+                    <td>{(f.encryptedSize / 1024).toFixed(1)} KB</td>
+                    <td>{f.algorithm}</td>
+                    <td>
+                      <div className="table-actions">
+                        <button className="btn btn-success" onClick={() => navigate(`/decrypt?id=${f.id}`)}>
+                          <Unlock size={14} /> Decrypt
+                        </button>
+                        <button className="btn btn-outline" onClick={() => handleDownloadEnc(f)}>
+                          <Download size={14} /> .enc
+                        </button>
+                        <button className="btn btn-danger" onClick={() => handleDelete(f.id)}>
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>

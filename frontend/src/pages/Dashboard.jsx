@@ -27,7 +27,7 @@ export default function Dashboard() {
         <p className="hero-desc">
           AES-256-GCM with scrypt key derivation. Select your files, encrypt them securely, save them, and decrypt anytime with the exact key.
         </p>
-        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+        <div className="action-group" style={{ gap: 12 }}>
           <Link to="/encrypt" className="btn btn-primary"><Lock size={16} /> Encrypt a file</Link>
           <Link to="/decrypt" className="btn btn-outline"><Unlock size={16} /> Decrypt a file</Link>
         </div>
