@@ -140,11 +140,13 @@ a { color: inherit; text-decoration: none; }
 .form-group { margin-bottom: 16px; }
 label { display: block; margin-bottom: 6px; font-size: 0.88rem; font-weight: 500; }
 .input-wrap { position: relative; }
-.input-wrap input { padding-right: 42px; }
+.key-input-wrap { max-width: 520px; }
+.file-input-wrap { max-width: 520px; }
 input, select {
   width: 100%; padding: 11px 13px; border-radius: 9px; border: 1px solid var(--border);
   background: var(--bg); color: var(--text); font-size: 0.95rem;
 }
+.input-wrap input { padding-right: 42px; }
 input:-webkit-autofill {
   -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
   -webkit-text-fill-color: var(--text);
@@ -154,6 +156,12 @@ input:focus, select:focus { outline: none; border-color: var(--primary); }
   position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
   background: none; border: none; color: var(--text-muted); cursor: pointer; display: flex;
 }
+.password-rules {
+  display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px;
+  color: var(--text-muted); font-size: 0.78rem;
+}
+.password-rules span::before { content: '\2022'; margin-right: 5px; }
+.password-rules .rule-valid { color: #16a34a; }
 
 .btn {
   padding: 10px 18px; border: none; border-radius: 9px; cursor: pointer;

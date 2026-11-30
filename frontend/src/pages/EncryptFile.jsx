@@ -9,6 +9,7 @@ export default function EncryptFile() {
   const [showSecretKey, setShowSecretKey] = useState(false);
   const [showConfirmSecretKey, setShowConfirmSecretKey] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [showKey, setShowKey] = useState(false);
   const [msg, setMsg] = useState({ type: '', text: '' });
   const [savedFile, setSavedFile] = useState(null);
   const keyChecks = [
@@ -63,48 +64,23 @@ export default function EncryptFile() {
         <form onSubmit={handleEncrypt}>
           <div className="form-group">
             <label>Select File (PDF, Image, Text, Doc, Zip, etc.)</label>
-            <input type="file" onChange={(e) => setFile(e.target.files[0])} required />
+            <div className="file-input-wrap">
+              <input type="file" onChange={(e) => setFile(e.target.files[0])} required />
+            </div>
           </div>
           <div className="form-group">
             <label>Secret Encryption Key (Remember this key to decrypt later!)</label>
-            <div className="input-wrap">
+            <div className="input-wrap key-input-wrap">
               <input
-                type={showSecretKey ? 'text' : 'password'}
+                type={showKey ? 'text' : 'password'}
                 placeholder="Enter strong AES key (min 4 chars)"
                 value={secretKey}
                 onChange={(e) => setSecretKey(e.target.value)}
                 required
               />
-              <button type="button" className="eye-btn" aria-label={showSecretKey ? 'Hide encryption key' : 'Show encryption key'} onClick={() => setShowSecretKey((visible) => !visible)}>
-                {showSecretKey ? <EyeOff size={18} /> : <Eye size={18} />}
+              <button type="button" className="eye-btn" onClick={() => setShowKey(!showKey)}>
+                {showKey ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
-            </div>
-          </div>
-          <div className="form-group">
-            <label>Confirm Encryption Key</label>
-            <div className="input-wrap">
-              <input
-                type={showConfirmSecretKey ? 'text' : 'password'}
-                placeholder="Re-enter the same encryption key"
-                value={confirmSecretKey}
-                onChange={(e) => setConfirmSecretKey(e.target.value)}
-                required
-              />
-              <button type="button" className="eye-btn" aria-label={showConfirmSecretKey ? 'Hide confirmation key' : 'Show confirmation key'} onClick={() => setShowConfirmSecretKey((visible) => !visible)}>
-                {showConfirmSecretKey ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
-            </div>
-            <div className={`key-strength strength-${secretKey ? keyStrength.toLowerCase() : 'empty'}`} aria-live="polite">
-              <div className="key-strength-heading">
-                <span>Key strength</span>
-                <strong>{secretKey ? keyStrength : 'Not entered'}</strong>
-              </div>
-              <div className="key-strength-track" role="meter" aria-label="Encryption key strength" aria-valuemin="0" aria-valuemax="6" aria-valuenow={keyStrengthScore}>
-                {keyChecks.map((_, index) => (
-                  <span key={index} className={index < keyStrengthScore ? 'strength-segment active' : 'strength-segment'} />
-                ))}
-              </div>
-              <small>Use 12+ characters with uppercase, lowercase, numbers, and symbols.</small>
             </div>
           </div>
           <button className="btn btn-primary" disabled={loading}>
