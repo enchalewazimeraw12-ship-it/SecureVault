@@ -185,3 +185,14 @@ export const getUserHistory = async (req, res) => {
   const history = await HistoryLogModel.findByUser(req.user.id);
   res.json({ history });
 };
+
+export const clearUserHistory = async (req, res) => {
+  const deletedCount = await HistoryLogModel.clearByUser(req.user.id);
+  res.json({ message: 'Activity history cleared.', deletedCount });
+};
+
+export const deleteHistoryItem = async (req, res) => {
+  const deleted = await HistoryLogModel.deleteById(req.params.id, req.user.id);
+  if (!deleted) return res.status(404).json({ message: 'History entry not found.' });
+  res.json({ message: 'History entry deleted.' });
+};

@@ -7,6 +7,8 @@ import {
   downloadEncryptedFile,
   deleteFile,
   getUserHistory,
+  clearUserHistory,
+  deleteHistoryItem,
 } from '../controllers/fileController.js';
 import { protect } from '../middleware/authMiddleware.js';
 import { upload } from '../middleware/uploadMiddleware.js';
@@ -17,6 +19,8 @@ router.post('/decrypt-upload', protect, upload.single('file'), decryptUploadedFi
 router.post('/decrypt/:id', protect, decryptSavedFile);
 router.get('/my-files', protect, getMyFiles);
 router.get('/download/:id', protect, downloadEncryptedFile);
-router.delete('/:id', protect, deleteFile);
 router.get('/history', protect, getUserHistory);
+router.delete('/history', protect, clearUserHistory);
+router.delete('/history/:id', protect, deleteHistoryItem);
+router.delete('/:id', protect, deleteFile);
 export default router;
