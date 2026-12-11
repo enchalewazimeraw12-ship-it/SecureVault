@@ -91,15 +91,6 @@ export default function Sidebar({ user, setUser, theme, toggleTheme }) {
       </div>
 
       <div>
-        <div className="side-info-box">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#16a34a', fontWeight: 600, marginBottom: 4 }}>
-            <Lock size={14} /> {isAdmin ? 'Admin Control' : 'AES-256-GCM Vault'}
-          </div>
-          {isAdmin
-            ? 'Manage registered users, encrypted vault stats, and audit logs.'
-            : 'Files are encrypted with AES-256-GCM and stored safely in your vault.'}
-        </div>
-
         <div className="side-footer">
           <button className="side-btn" onClick={toggleTheme}>
             {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}

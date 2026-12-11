@@ -60,10 +60,6 @@ a { color: inherit; text-decoration: none; }
 .side-link:hover { background: var(--surface-alt); color: var(--text); }
 .side-link.active { background: var(--primary-soft); color: var(--primary-soft-text); font-weight: 600; }
 
-.side-info-box {
-  background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px;
-  padding: 12px; font-size: 0.78rem; color: var(--text-muted); line-height: 1.45; margin-bottom: 12px;
-}
 .side-footer { display: flex; flex-direction: column; gap: 8px; }
 .side-btn {
   width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px;
@@ -193,6 +189,19 @@ th, td { text-align: left; padding: 12px; border-bottom: 1px solid var(--border)
 th { color: var(--text-muted); font-weight: 600; }
 .table-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .action-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.history-header, .history-controls, .history-pagination, .history-page-buttons {
+  display: flex; align-items: center; gap: 10px;
+}
+.history-header { justify-content: space-between; flex-wrap: wrap; margin-bottom: 16px; }
+.history-header h2 { min-width: 0; }
+.history-controls { justify-content: space-between; flex-wrap: wrap; }
+.history-filters, .history-page-buttons { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.history-filter { padding: 8px 12px; }
+.history-search { max-width: 320px; }
+.history-retention-note { margin: 12px 0; color: var(--text-muted); font-size: 0.82rem; }
+.history-pagination { justify-content: space-between; flex-wrap: wrap; margin-top: 14px; color: var(--text-muted); font-size: 0.85rem; }
+.history-page-buttons .btn { padding: 8px 12px; }
+.history-delete-btn { padding: 7px; }
 .key-strength { display: grid; gap: 6px; margin-top: 9px; }
 .key-strength-heading { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text-muted); }
 .key-strength-heading strong { color: var(--text); }
@@ -308,6 +317,10 @@ th { color: var(--text-muted); font-weight: 600; }
   .grid-3 { grid-template-columns: 1fr; }
   .action-group { width: 100%; }
   .table-wrap table { min-width: 640px; }
+  .history-header { align-items: flex-start; }
+  .history-header h2 { font-size: 1.15rem; }
+  .history-controls { align-items: stretch; }
+  .history-search { max-width: none; }
 }
 
 @media (max-width: 480px) {
