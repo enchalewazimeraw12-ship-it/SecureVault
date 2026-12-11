@@ -17,6 +17,13 @@ export default function Settings({ user, setUser }) {
   const [passwordSuccess, setPasswordSuccess] = useState('');
   const [passwordLoading, setPasswordLoading] = useState(false);
   const [previewUrl, setPreviewUrl] = useState('');
+  const newPasswordRules = {
+    length: passwords.newPassword.length >= 6,
+    uppercase: /[A-Z]/.test(passwords.newPassword),
+    lowercase: /[a-z]/.test(passwords.newPassword),
+    number: /\d/.test(passwords.newPassword),
+    special: /[^A-Za-z0-9]/.test(passwords.newPassword),
+  };
 
   useEffect(() => () => {
     if (previewUrl) URL.revokeObjectURL(previewUrl);
@@ -58,8 +65,8 @@ export default function Settings({ user, setUser }) {
     event.preventDefault();
     setPasswordError('');
     setPasswordSuccess('');
-    if (passwords.newPassword.length < 6) {
-      setPasswordError('New password must be at least 6 characters.');
+    if (!Object.values(newPasswordRules).every(Boolean)) {
+      setPasswordError('New password must be at least 6 characters and include uppercase and lowercase letters, a number, and a symbol.');
       return;
     }
     if (passwords.newPassword !== passwords.confirmPassword) {
@@ -150,7 +157,7 @@ export default function Settings({ user, setUser }) {
         <section className="card settings-card">
           <div className="settings-card-heading">
             <div className="settings-card-icon"><KeyRound size={19} /></div>
-            <div><h2>Change password</h2><p>Choose a password with at least 6 characters.</p></div>
+            <div><h2>Change password</h2><p>Use 6+ characters with uppercase, lowercase, a number, and a symbol.</p></div>
           </div>
           {passwordError && <div className="alert alert-error" role="alert">{passwordError}</div>}
           {passwordSuccess && <div className="alert alert-success" role="status">{passwordSuccess}</div>}
@@ -176,6 +183,15 @@ export default function Settings({ user, setUser }) {
                     {visiblePasswords[field] ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
+                {field === 'newPassword' && passwords.newPassword && (
+                  <div className="password-rules">
+                    <span className={newPasswordRules.length ? 'rule-valid' : ''}>6+ characters</span>
+                    <span className={newPasswordRules.uppercase ? 'rule-valid' : ''}>Uppercase</span>
+                    <span className={newPasswordRules.lowercase ? 'rule-valid' : ''}>Lowercase</span>
+                    <span className={newPasswordRules.number ? 'rule-valid' : ''}>Number</span>
+                    <span className={newPasswordRules.special ? 'rule-valid' : ''}>Symbol</span>
+                  </div>
+                )}
               </div>
             ))}
             <button type="submit" className="btn btn-primary" disabled={passwordLoading}>
