@@ -9,7 +9,6 @@ export default function EncryptFile() {
   const [showSecretKey, setShowSecretKey] = useState(false);
   const [showConfirmSecretKey, setShowConfirmSecretKey] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [showKey, setShowKey] = useState(false);
   const [msg, setMsg] = useState({ type: '', text: '' });
   const [savedFile, setSavedFile] = useState(null);
   const keyChecks = [
@@ -72,14 +71,29 @@ export default function EncryptFile() {
             <label>Secret Encryption Key (Remember this key to decrypt later!)</label>
             <div className="input-wrap key-input-wrap">
               <input
-                type={showKey ? 'text' : 'password'}
+                type={showSecretKey ? 'text' : 'password'}
                 placeholder="Enter strong AES key (min 4 chars)"
                 value={secretKey}
                 onChange={(e) => setSecretKey(e.target.value)}
                 required
               />
-              <button type="button" className="eye-btn" onClick={() => setShowKey(!showKey)}>
-                {showKey ? <EyeOff size={18} /> : <Eye size={18} />}
+              <button type="button" className="eye-btn" onClick={() => setShowSecretKey(!showSecretKey)}>
+                {showSecretKey ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
+          </div>
+          <div className="form-group">
+            <label>Confirm Secret Encryption Key</label>
+            <div className="input-wrap key-input-wrap">
+              <input
+                type={showConfirmSecretKey ? 'text' : 'password'}
+                placeholder="Re-enter your encryption key"
+                value={confirmSecretKey}
+                onChange={(e) => setConfirmSecretKey(e.target.value)}
+                required
+              />
+              <button type="button" className="eye-btn" onClick={() => setShowConfirmSecretKey(!showConfirmSecretKey)}>
+                {showConfirmSecretKey ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
           </div>
