@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   ShieldCheck, LayoutDashboard, Lock, Unlock,
-  FolderLock, History, Sun, Moon, LogOut, ShieldAlert, Menu, X, Info
+  FolderLock, History, Sun, Moon, LogOut, ShieldAlert, Menu, X, Info,
+  Settings as SettingsIcon,
 } from 'lucide-react';
+import { apiOrigin } from '../services/api';
 
 export default function Sidebar({ user, setUser, theme, toggleTheme }) {
   const navigate = useNavigate();
@@ -82,6 +84,9 @@ export default function Sidebar({ user, setUser, theme, toggleTheme }) {
               </NavLink>
             </>
           )}
+          <NavLink to="/settings" onClick={closeSidebar} className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
+            <SettingsIcon size={18} /> Settings
+          </NavLink>
         </nav>
       </div>
 
@@ -103,7 +108,15 @@ export default function Sidebar({ user, setUser, theme, toggleTheme }) {
           <button className="side-btn" onClick={logout}>
             <LogOut size={16} /> Sign out
           </button>
-          <div className="user-email">{user?.email}</div>
+          <div className="sidebar-profile">
+            <div className="sidebar-avatar">
+              {user?.avatar ? <img src={`${apiOrigin}${user.avatar}`} alt="" /> : (user?.name || '?').trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase()}
+            </div>
+            <div className="sidebar-profile-copy">
+              <strong>{user?.name}</strong>
+              <span>{user?.email}</span>
+            </div>
+          </div>
         </div>
       </div>
       </aside>

@@ -7,19 +7,24 @@ export const UserModel = {
     if (useFirebase) {
       const snap = await db.collection('users').where('email', '==', normalized).limit(1).get();
       if (snap.empty) return null;
-      return { id: snap.docs[0].id, ...snap.docs[0].data() };
+      const user = { id: snap.docs[0].id, ...snap.docs[0].data() };
+      return { ...user, avatar: user.avatar || '' };
     }
     const data = readLocal();
-    return data.users.find((u) => u.email === normalized) || null;
+    const user = data.users.find((u) => u.email === normalized);
+    return user ? { ...user, avatar: user.avatar || '' } : null;
   },
 
   async findById(id) {
     if (useFirebase) {
       const doc = await db.collection('users').doc(id).get();
-      return doc.exists ? { id: doc.id, ...doc.data() } : null;
+      if (!doc.exists) return null;
+      const user = { id: doc.id, ...doc.data() };
+      return { ...user, avatar: user.avatar || '' };
     }
     const data = readLocal();
-    return data.users.find((u) => u.id === id) || null;
+    const user = data.users.find((u) => u.id === id);
+    return user ? { ...user, avatar: user.avatar || '' } : null;
   },
 
   async countAll() {
@@ -35,10 +40,10 @@ export const UserModel = {
       const snap = await db.collection('users').get();
       return snap.docs.map((d) => {
         const { password, ...rest } = d.data();
-        return { id: d.id, ...rest };
+        return { id: d.id, ...rest, avatar: rest.avatar || '' };
       });
     }
-    return readLocal().users.map(({ password, ...rest }) => rest);
+    return readLocal().users.map(({ password, ...rest }) => ({ ...rest, avatar: rest.avatar || '' }));
   },
 
   async create({ name, email, password, role }) {
@@ -49,6 +54,7 @@ export const UserModel = {
       email: email.toLowerCase(),
       password,
       role: role || 'user',
+      avatar: '',
       status: 'active',
       createdAt: new Date().toISOString(),
     };
@@ -81,6 +87,28 @@ export const UserModel = {
     user.status = status;
     writeLocal(data);
     return { id, status };
+  },
+
+  async updateProfile(id, { name, avatar }) {
+    if (useFirebase) {
+      const userRef = db.collection('users').doc(id);
+      const userDoc = await userRef.get();
+      if (!userDoc.exists) return null;
+      const currentAvatar = userDoc.data().avatar || '';
+      const updates = { name };
+      if (avatar !== undefined) updates.avatar = avatar;
+      await userRef.update(updates);
+      return { id, ...userDoc.data(), ...updates, avatar: updates.avatar ?? currentAvatar };
+    }
+
+    const data = readLocal();
+    const user = data.users.find((entry) => entry.id === id);
+    if (!user) return null;
+    user.name = name;
+    if (avatar !== undefined) user.avatar = avatar;
+    user.avatar = user.avatar || '';
+    writeLocal(data);
+    return { ...user };
   },
 
   async updatePassword(id, hashedPassword) {

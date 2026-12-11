@@ -1,6 +1,8 @@
 import bcrypt from 'bcryptjs';
 import { randomInt } from 'crypto';
+import fs from 'fs';
 import jwt from 'jsonwebtoken';
+import path from 'path';
 import { UserModel } from '../models/User.js';
 import { OtpResetModel } from '../models/OtpReset.js';
 import { HistoryLogModel } from '../models/HistoryLog.js';
@@ -12,6 +14,24 @@ const resetOtpMessage = 'Invalid or expired reset code.';
 
 const signToken = (id) =>
   jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: '7d' });
+
+const safeUser = (user) => ({
+  id: user.id,
+  name: user.name,
+  email: user.email,
+  role: user.role,
+  avatar: user.avatar || '',
+});
+
+const removeAvatarFile = async (avatar) => {
+  if (typeof avatar !== 'string' || !avatar.startsWith('/avatars/')) return;
+  const avatarPath = path.resolve('avatars', path.basename(avatar));
+  try {
+    await fs.promises.unlink(avatarPath);
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+};
 
 export const register = async (req, res) => {
   try {
@@ -51,7 +71,7 @@ export const register = async (req, res) => {
 
     res.status(201).json({
       token,
-      user: { id: user.id, name: user.name, email: user.email, role: user.role },
+      user: safeUser(user),
     });
   } catch (err) {
     res.status(500).json({ message: err.message });
@@ -72,7 +92,7 @@ export const login = async (req, res) => {
     const token = signToken(user.id);
     res.json({
       token,
-      user: { id: user.id, name: user.name, email: user.email, role: user.role },
+      user: safeUser(user),
     });
   } catch (err) {
     res.status(500).json({ message: err.message });
@@ -164,5 +184,61 @@ export const resetPassword = async (req, res) => {
 };
 
 export const getMe = (req, res) => {
-  res.json({ user: req.user });
+  res.json({ user: { ...req.user, avatar: req.user.avatar || '' } });
+};
+
+export const updateProfile = async (req, res) => {
+  try {
+    const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
+    if (!name) {
+      if (req.file) await fs.promises.unlink(req.file.path).catch(() => {});
+      return res.status(400).json({ message: 'Name is required.' });
+    }
+
+    const previousAvatar = req.user.avatar || '';
+    const avatar = req.file ? `/avatars/${req.file.filename}` : req.body.removeAvatar === 'true' ? '' : undefined;
+    const user = await UserModel.updateProfile(req.user.id, { name, avatar });
+    if (!user) {
+      if (req.file) await fs.promises.unlink(req.file.path).catch(() => {});
+      return res.status(404).json({ message: 'User not found.' });
+    }
+    if (avatar !== undefined && previousAvatar && previousAvatar !== avatar) {
+      await removeAvatarFile(previousAvatar).catch((error) => console.error('Could not remove previous avatar:', error.message));
+    }
+
+    return res.json({ message: 'Profile updated successfully.', user: safeUser(user) });
+  } catch (err) {
+    if (req.file) await fs.promises.unlink(req.file.path).catch(() => {});
+    return res.status(500).json({ message: err.message });
+  }
+};
+
+export const changePassword = async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body || {};
+    if (typeof currentPassword !== 'string' || !currentPassword || typeof newPassword !== 'string' || newPassword.length < 6) {
+      return res.status(400).json({ message: 'Enter your current password and a new password of at least 6 characters.' });
+    }
+
+    const user = await UserModel.findById(req.user.id);
+    if (!user || !(await bcrypt.compare(currentPassword, user.password))) {
+      return res.status(400).json({ message: 'Current password is incorrect.' });
+    }
+
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+    const updated = await UserModel.updatePassword(user.id, hashedPassword);
+    if (!updated) return res.status(404).json({ message: 'User not found.' });
+    await HistoryLogModel.add({
+      userId: user.id,
+      userEmail: user.email,
+      action: 'PASSWORD_CHANGE',
+      fileName: 'Password',
+      status: 'SUCCESS',
+      details: 'Password changed successfully.',
+    });
+
+    return res.json({ message: 'Password changed successfully.' });
+  } catch (err) {
+    return res.status(500).json({ message: err.message });
+  }
 };

@@ -11,6 +11,7 @@ import adminRoutes from './routes/adminRoutes.js';
 dotenv.config();
 
 fs.mkdirSync(path.resolve('uploads'), { recursive: true });
+fs.mkdirSync(path.resolve('avatars'), { recursive: true });
 fs.mkdirSync(path.resolve('encrypted'), { recursive: true });
 
 const app = express();
@@ -21,6 +22,7 @@ app.use(
   })
 );
 app.use(express.json());
+app.use('/avatars', express.static(path.resolve('avatars')));
 
 app.use('/api/auth', authRoutes);
 app.use('/api/files', fileRoutes);
