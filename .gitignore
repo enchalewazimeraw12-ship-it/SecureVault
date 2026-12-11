@@ -3,6 +3,7 @@ node_modules/
 .env
 backend/.env
 backend/uploads/*
+backend/avatars/*
 backend/encrypted/*
 backend/localdb.json
 *firebase-adminsdk*.json
