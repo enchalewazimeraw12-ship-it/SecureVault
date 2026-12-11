@@ -216,8 +216,19 @@ export const updateProfile = async (req, res) => {
 export const changePassword = async (req, res) => {
   try {
     const { currentPassword, newPassword } = req.body || {};
-    if (typeof currentPassword !== 'string' || !currentPassword || typeof newPassword !== 'string' || newPassword.length < 6) {
-      return res.status(400).json({ message: 'Enter your current password and a new password of at least 6 characters.' });
+    if (
+      typeof currentPassword !== 'string' ||
+      !currentPassword ||
+      typeof newPassword !== 'string' ||
+      newPassword.length < 6 ||
+      !/[A-Z]/.test(newPassword) ||
+      !/[a-z]/.test(newPassword) ||
+      !/\d/.test(newPassword) ||
+      !/[^A-Za-z0-9]/.test(newPassword)
+    ) {
+      return res.status(400).json({
+        message: 'Enter your current password and a new password of at least 6 characters with uppercase and lowercase letters, a number, and a symbol.',
+      });
     }
 
     const user = await UserModel.findById(req.user.id);
